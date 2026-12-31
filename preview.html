@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORTH | Kendini Keşfet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=DM+Sans:wght@400;600;700&display=swap');
+
+:root {
+  --bg:#f4f2ff;
+  --card:#ffffff;
+  --text:#17152d;
+  --muted:#77738e;
+  --purple:#7855ff;
+  --pink:#fa59a7;
+  --blue:#30c8e8;
+}
+body.dark {
+  --bg:#0b0b19;
+  --card:#19182e;
+  --text:#fff;
+  --muted:#aaa5c5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  transition:.4s;
+  overflow-x:hidden;
+}
+header{
+  max-width:1150px;
+  margin:auto;
+  padding:25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font:700 30px 'Space Grotesk';
+  letter-spacing:3px;
+}
+.logo span{color:var(--purple)}
+button{cursor:pointer;font:inherit}
+.theme{
+  border:1px solid #8884;
+  background:var(--card);
+  color:var(--text);
+  border-radius:30px;
+  padding:12px 18px;
+}
+.hero{
+  max-width:1150px;
+  margin:50px auto;
+  padding:25px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:30px;
+}
+.tag{
+  color:var(--purple);
+  font-weight:bold;
+  letter-spacing:2px;
+}
+h1{
+  font:700 clamp(45px,7vw,75px)/1.1 'Space Grotesk';
+  margin:20px 0;
+}
+.gradient{
+  background:linear-gradient(90deg,#7855ff,#fa59a7,#30c8e8);
+  color:transparent;
+  background-clip:text;
+}
+p{color:var(--muted);line-height:1.8}
+.primary{
+  border:0;
+  color:white;
+  background:linear-gradient(110deg,#7855ff,#b14eff);
+  padding:16px 25px;
+  border-radius:14px;
+  font-weight:bold;
+  box-shadow:0 10px 30px #7855ff55;
+  transition:.3s;
+}
+.primary:hover{transform:translateY(-4px)}
+.visual{
+  height:390px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  perspective:900px;
+}
+.planet{
+  width:230px;
+  height:230px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff,#b9a5ff 15%,#7855ff 45%,#27106b 85%);
+  box-shadow:0 0 70px #7855ff88,inset -30px -25px 40px #180d54;
+  animation:float 5s ease-in-out infinite,spin 12s linear infinite;
+  position:relative;
+}
+.planet:before{
+  content:"";
+  position:absolute;
+  width:340px;
+  height:110px;
+  border:3px solid #ff8cc8;
+  border-radius:50%;
+  left:-55px;
+  top:60px;
+  transform:rotate(-25deg);
+}
+.planet:after{
+  content:"";
+  position:absolute;
+  width:310px;
+  height:95px;
+  border:2px solid #4ce3ff;
+  border-radius:50%;
+  left:-40px;
+  top:68px;
+  transform:rotate(30deg);
+}
+@keyframes float{
+  50%{transform:translateY(-20px) rotateY(25deg)}
+}
+@keyframes spin{
+  to{filter:hue-rotate(30deg)}
+}
+.floating{
+  position:absolute;
+  background:var(--card);
+  padding:15px;
+  border-radius:15px;
+  box-shadow:0 10px 30px #0002;
+  animation:float 4s infinite;
+  font-weight:bold;
+}
+.f1{top:30px;left:0}
+.f2{bottom:35px;right:0;animation-delay:1s}
+.stats{
+  max-width:1100px;
+  margin:60px auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.stat{
+  background:var(--card);
+  border:1px solid #8882;
+  border-radius:18px;
+  padding:25px;
+  text-align:center;
+}
+.stat strong{
+  font:700 30px 'Space Grotesk';
+  color:var(--purple);
+  display:block;
+}
+.section{
+  max-width:800px;
+  margin:70px auto;
+  padding:20px;
+  text-align:center;
+}
+.section h2{
+  font:700 38px 'Space Grotesk';
+}
+.quiz{
+  text-align:left;
+  background:var(--card);
+  border:1px solid #8883;
+  padding:30px;
+  border-radius:25px;
+  box-shadow:0 20px 60px #0001;
+}
+.progress{
+  height:9px;
+  background:#8883;
+  border-radius:20px;
+  overflow:hidden;
+  margin:20px 0;
+}
+.bar{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#7855ff,#fa59a7);
+  transition:.3s;
+}
+.question{
+  font:700 23px 'Space Grotesk';
+  margin:25px 0;
+}
+.answer{
+  width:100%;
+  text-align:left;
+  background:var(--bg);
+  border:1px solid #8884;
+  color:var(--text);
+  padding:16px;
+  border-radius:12px;
+  margin:7px 0;
+  transition:.2s;
+}
+.answer:hover,.answer.selected{
+  border-color:var(--purple);
+  background:#7855ff20;
+  transform:translateX(4px);
+}
+.result{
+  display:none;
+  text-align:center;
+  padding:20px;
+}
+.result h2{font-size:35px}
+.score{
+  font:700 55px 'Space Grotesk';
+  color:var(--purple);
+}
+.features{
+  max-width:1100px;
+  margin:80px auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.feature{
+  background:var(--card);
+  padding:25px;
+  border:1px solid #8883;
+  border-radius:20px;
+  transition:.3s;
+}
+.feature:hover{transform:translateY(-8px)}
+.feature .icon{font-size:35px}
+footer{
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+@media(max-width:750px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .visual{height:320px}
+  .stats,.features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">W<span>O</span>RTH.</div>
+  <button class="theme" id="theme">🌙 Koyu Mod</button>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="tag">✦ KENDİNİ KEŞFET</div>
+    <h1>Senin<br><span class="gradient">Potansiyelin!</span></h1>
+    <p>
+      Kendini tanı, yeteneklerini keşfet ve başarı
+      dereceni öğren. WORTH ile gelişiminin
+      kontrolünü eline al!
+    </p>
+    <button class="primary" onclick="document.querySelector('#test').scrollIntoView({behavior:'smooth'})">
+      Teste Başla →
+    </button>
+  </div>
+  <div class="visual">
+    <div class="planet"></div>
+    <div class="floating f1">🏆 BAŞARI</div>
+    <div class="floating f2">⚡ WORTH</div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><strong>05</strong> Soru</div>
+  <div class="stat"><strong>100</strong> Maksimum Puan</div>
+  <div class="stat"><strong>04</strong> Derece</div>
+</section>
+
+<section class="section" id="test">
+  <div class="tag">✦ WORTH CHALLENGE</div>
+  <h2>Kendini Test Et!</h2>
+  <p>5 soruyu cevapla, dereceni kazan.</p>
+
+  <div class="quiz" id="quiz">
+    <div id="counter">SORU 1 / 5</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="question" id="question"></div>
+    <div id="answers"></div>
+    <br>
+    <button class="primary" id="next" disabled>Sonraki →</button>
+  </div>
+
+  <div class="quiz result" id="result">
+    <div style="font-size:65px" id="medal">🏆</div>
+    <div class="tag" id="grade"></div>
+    <h2 id="title"></h2>
+    <div class="score" id="score"></div>
+    <p id="description"></p>
+    <button class="primary" onclick="restart()">Tekrar Dene ↻</button>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <div class="icon">🧠</div>
+    <h3>Akıllı Test</h3>
+    <p>5 soruda performansını ölç ve puanını öğren.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🌌</div>
+    <h3>3D Görünüm</h3>
+    <p>Hareketli gezegen ve renkli animasyonlar.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">🌙</div>
+    <h3>Koyu Mod</h3>
+    <p>Görünümü istediğin zaman değiştirebilirsin.</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 WORTH — Kendini keşfet, geleceğini oluştur.
+</footer>
+
+<script>
+const questions=[
+{
+ q:"Bir hedef belirlediğinde ne yaparsın?",
+ a:["Plan yapar ve hemen başlarım","Araştırma yaparım","Beklemeyi tercih ederim","Birinden yardım isterim"],
+ c:0
+},
+{
+ q:"Zor bir problemle karşılaşınca?",
+ a:["Pes ederim","Farklı çözümler denerim","Başkasına bırakırım","Biraz beklerim"],
+ c:1
+},
+{
+ q:"Takım çalışmasında hangi rolü seversin?",
+ a:["Lider olmak","Yaratıcı fikirler üretmek","Düzeni sağlamak","Destek olmak"],
+ c:0
+},
+{
+ q:"Yeni şeyler öğrenmeye nasıl bakarsın?",
+ a:["Her zaman isterim","Bazen isterim","Pek sevmem","Sadece gerekli olursa"],
+ c:0
+},
+{
+ q:"Başarısız olduğunda ne yaparsın?",
+ a:["Vazgeçerim","Hatalarımdan ders çıkarırım","Tekrar denerim","Başka yol ararım"],
+ c:1
+}
+];
+
+let current=0;
+let points=0;
+let selected=null;
+
+const $=id=>document.getElementById(id);
+
+function showQuestion(){
+ const q=questions[current];
+ selected=null;
+ $('counter').textContent=`SORU ${current+1} / 5`;
+ $('bar').style.width=(current*20)+'%';
+ $('question').textContent=q.q;
+ $('answers').innerHTML='';
+ $('next').disabled=true;
+
+ q.a.forEach((a,i)=>{
+  const b=document.createElement('button');
+  b.className='answer';
+  b.textContent=String.fromCharCode(65+i)+') '+a;
+  b.onclick=()=>{
+   selected=i;
+   document.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));
+   b.classList.add('selected');
+   $('next').disabled=false;
+  };
+  $('answers').appendChild(b);
+ });
+}
+
+$('next').onclick=()=>{
+ if(selected===null)return;
+ if(selected===questions[current].c)points++;
+ current++;
+ if(current<5)showQuestion();
+ else finish();
+};
+
+function finish(){
+ $('quiz').style.display='none';
+ $('result').style.display='block';
+ $('bar').style.width='100%';
+
+ const score=points*20;
+ let grade,title,description,medal;
+
+ if(score>=80){
+  grade='EFSANE';
+  title='Muhteşem Başarı!';
+  description='Sen gerçek bir başarı yıldızısın! Böyle devam et.';
+  medal='🏆';
+ }else if(score>=60){
+  grade='ALTIN';
+  title='Harika İş!';
+  description='Çok iyi performans. Daha da yükselebilirsin!';
+  medal='🥇';
+ }else if(score>=40){
+  grade='GELİŞİYOR';
+  title='Güzel Başlangıç!';
+  description='Biraz daha çalışarak başarı seviyeni yükseltebilirsin.';
+  medal='🚀';
+ }else{
+  grade='KAŞİF';
+  title='Yolculuk Başlıyor!';
+  description='Tekrar dene, öğren ve kendi rekorunu kır!';
+  medal='🌱';
+ }
+
+ $('score').textContent=score+'/100';
+ $('grade').textContent=grade;
+ $('title').textContent=title;
+ $('description').textContent=description;
+ $('medal').textContent=medal;
+}
+
+function restart(){
+ current=0;
+ points=0;
+ $('quiz').style.display='block';
+ $('result').style.display='none';
+ showQuestion();
+}
+
+$('theme').onclick=()=>{
+ document.body.classList.toggle('dark');
+ const dark=document.body.classList.contains('dark');
+ $('theme').textContent=dark?'☀️ Açık Mod':'🌙 Koyu Mod';
+};
+
+showQuestion();
+</script>
+</body>
+</html>
